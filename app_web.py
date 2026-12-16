@@ -487,65 +487,60 @@ def procesar():
 
     instrucciones_avanzadas = {
         "Iniciar Conversación": (
-            "ESTILO INICIAR CONVERSACIÓN AVANZADO:\n"
-            "- Rompehielos ultra original, fresco y magnético que enganche de inmediato.\n"
-            "- Evita preguntas genéricas de '¿cómo estás?' o '¿qué haces?'. Ve directo a algo llamativo, divertido o intrigante.\n"
-            "- Cero respuestas aburridas o de entrevista."
+            "ESTILO INICIAR CONVERSACIÓN (NIVEL APERTURA FRESCA Y MAGNÉTICA):\n"
+            "- Rompehielos ágil, natural y con gancho inmediato (estilo app de citas moderno).\n"
+            "- Si hay contexto previo, retoma el hilo de forma fluida y segura; si no hay contexto, abre desde cero con algo curioso o divertido.\n"
+            "- Evita saludos secos o entrevistas tipo '¿cómo estás?' o '¿qué haces?'."
         ),
         "Romántico": (
-            "ESTILO ROMÁNTICO AVANZADO:\n"
-            "- Cálido, profundo, tierno pero con mucha elegancia y seguridad masculina.\n"
-            "- Conecta emocionalmente de forma genuina, sin caer en cursilerías anticuadas, metáforas de laboratorio ni poesía barata.\n"
-            "- Haz que sienta una chispa especial y genuina al leerlo."
+            "ESTILO ROMÁNTICO (NIVEL CALIDEZ CERCANA Y SEGURA):\n"
+            "- Cercano, genuino y atractivo, transmitiendo buena vibra e interés real con aplomo.\n"
+            "- Cero cursilería exagerada, clichés anticuados, poesía barata ni metáforas de laboratorio."
         ),
         "Coqueto": (
-            "ESTILO COQUETO AVANZADO:\n"
-            "- Juega con la tensión y el tira y afloja. Hazle saber que le sigues el juego pero con sutileza.\n"
-            "- Usa un tono canchero, retador y pícaro (estilo apps de citas успешны).\n"
-            "- Cero respuestas literales o aburridas. Cada frase debe dejar con ganas de más."
+            "ESTILO COQUETO (NIVEL TENSIÓN JUGUETONA / ESCALA MEDIA):\n"
+            "- Juega con el tira y afloja, el doble sentido ligero y el humor seguro.\n"
+            "- Tono suelto, desenvuelto y con chispa, dejando espacio para que ella siga el juego."
         ),
         "Picante": (
-            "ESTILO PICANTE AVANZADO:\n"
-            "- Atrevido, audaz y con una tensión física o mental muy atractiva y directa.\n"
-            "- Mantén la elegancia sin perder la intensidad ni el descaro sutil.\n"
-            "- Respuestas directas al grano que enciendan la conversación al instante."
+            "ESTILO PICANTE (NIVEL VOLTAJE ALTO Y DIRECTO):\n"
+            "- Sube la intensidad y el atrevimiento con seguridad y descaro controlado.\n"
+            "- Frases con tensión marcada, directas al grano y con presencia, sin perder elegancia ni caer en vulgaridad."
         ),
         "Provocativo": (
-            "ESTILO PROVOCATIVO AVANZADO:\n"
-            "- Desafiante, magnético y misterioso para despertar una curiosidad intensa.\n"
-            "- Reta sutilmente a la otra persona con seguridad absoluta.\n"
-            "- Deja una premisa en el aire que obligue a sonreír y responder con ganas."
+            "ESTILO PROVOCATIVO (NIVEL RETO Y CURIOSIDAD):\n"
+            "- Desafía con seguridad, deja una pequeña provocación o intriga y genera ganas de responder.\n"
+            "- Tono seguro, picante a su manera y ligeramente retador para romper la monotonía."
         ),
         "Salvar el Momento": (
-            "ESTILO SALVAR EL MOMENTO AVANZADO:\n"
-            "- Ingenioso, fresco y ameno para reactivar una charla fría, cortada o monótona.\n"
-            "- Rompe el hielo de golpe con una ocurrencia divertida o un giro inesperado que devuelva la energía al chat."
+            "ESTILO SALVAR EL MOMENTO (NIVEL RESCATE RÁPIDO Y CON CHISPA):\n"
+            "- Reactiva una conversación fría, corta o estancada con naturalidad y un giro ágil.\n"
+            "- Devuelve el ritmo y la curiosidad sin sonar forzado ni dramático."
         )
     }
 
-    instruccion_modo_extra = instrucciones_avanzadas.get(modo, f"ESTILO REQUERIDO: {modo.upper()} (Atractivo y natural.)")
+    instruccion_modo_extra = instrucciones_avanzadas.get(modo, f"ESTILO REQUERIDO: {modo.upper()} (Directo, natural y seguro.)")
     
-    # 🛑 Validación inteligente: Exigimos texto/captura para todos los estilos... EXCEPTO para "Iniciar Conversación" (que puede iniciar desde cero)
     if not texto_contexto and modo != "Iniciar Conversación":
         return jsonify({'error': 'Por favor, sube una captura de chat válida o escribe contexto antes de elegir un estilo.'}), 400
 
-    # Si no hay texto y es "Iniciar Conversación", asignamos un comodín para que la IA sepa que debe crear un rompehielos desde cero
-    contexto_evaluado = texto_contexto if texto_contexto else "Quiero iniciar una conversación desde cero con alguien de forma original y atractiva (no hay historial previo)."
+    contexto_evaluado = texto_contexto if texto_contexto else "Iniciar una conversación desde cero con una apertura fresca, segura y atractiva."
 
     prompt_texto = (
-        f"MENSAJE O CONTEXTO RECIBIDO DE LA OTRA PERSONA:\n\"{contexto_evaluado}\"\n\n"
-        f"INSTRUCCIONES CLAVE PARA EL ASISTENTE DE SEDUCCIÓN:\n"
-        f"1. ¡MUY IMPORTANTE - ROLES!: Lo que ves en la captura o texto es LO ÚLTIMO QUE DIJO ELLA (tu interlocutora) o el contexto inicial. TÚ eres el usuario que va a contestarle o iniciar el chat. NUNCA asumas que el usuario eres ella.\n"
-        f"2. Eres un experto absoluto en 'chamuyo' de chat real, directo, magnético y seguro de sí mismo.\n"
-        f"3. Genera 3 opciones de mensajes fluidos, ingeniosos y atrapantes para que EL USUARIO se los envíe en respuesta a lo que ella dijo (o para romper el hielo desde cero si no hay historial).\n"
-        f"4. PROHIBIDO USAR METÁFORAS CURSIS O POÉTICAS: No hables de 'fórmulas', 'química', 'recetas' ni 'experimentos'.\n"
-        f"5. NUNCA menciones horas, relojes ni marcas de tiempo. Ignóralos por completo.\n"
-        f"6. Cada opción debe ser corta (máximo 1 a 2 líneas), lista para copiar y pegar.\n\n"
+        f"TEXTO EXTRAÍDO DEL CHAT O CONTEXTO:\n\"{contexto_evaluado}\"\n\n"
+        f"INSTRUCCIONES CRÍTICAS DE ROLES Y FORMATO:\n"
+        f"1. TÚ generas las opciones que el usuario enviará a la otra persona. En el OCR de WhatsApp pueden aparecer mensajes previos enviados por el usuario (o precedidos por 'Tú') y al final aparece lo último que respondió ella.\n"
+        f"2. Contesta siempre en función de LO ÚLTIMO que dijo ella (o del contexto/apertura si se inicia conversación), nunca como si fueras ella respondiéndote a ti.\n"
+        f"3. PROHIBIDO USAR NOMBRES PROPIOS NI APODOS: No escribas nombres de personas ni apodos en ninguna opción (ni el nombre de ella ni el del usuario). Entrega únicamente el mensaje limpio listo para copiar y pegar.\n"
+        f"4. Estilo de escritura dinámico, natural, seguro y con escalada de intensidad (apertura fresca, calidez segura, juego coqueto, reto provocativo o tensión más alta según el modo elegido).\n"
+        f"5. PROHIBIDO USAR METÁFORAS CURSIS O POÉTICAS: No hables de 'fórmulas', 'química', 'recetas' ni 'experimentos'.\n"
+        f"6. NUNCA menciones horas, relojes ni marcas de tiempo.\n"
+        f"7. Cada opción debe ser breve (1 a 2 líneas máximo), natural y lista para enviar.\n\n"
         f"{instruccion_modo_extra}\n\n"
         f"REGLAS DE FORMATO OBLIGATORIAS:\n"
         f"- Muestra exactamente 3 opciones numeradas (1, 2 y 3).\n"
-        f"- Cero saludos introductorios ni explicaciones. Directo a la frase.\n"
-        f"- Español latino súper casual, canchero y natural."
+        f"- Cero introducciones, títulos extra ni explicaciones. Solo las 3 frases.\n"
+        f"- Español latino casual, fluido y natural."
     )
 
     headers = {
@@ -568,9 +563,9 @@ def procesar():
                 {
                     "role": "system", 
                     "content": (
-                        "Eres el motor de la app de citas de élite Spark IA, especializada en seducción, "
-                        "creando respuestas con un 'chamuyo' impecable, magnético y de alto impacto emocional. "
-                        "Tu único objetivo es darle al usuario frases ganadoras, seguras y atractivas."
+                        "Eres el motor de Spark IA, enfocado en generar mensajes de chat naturales, "
+                        "seguros y con distintos niveles de intensidad y tensión según el estilo pedido. "
+                        "Entregas frases limpias sin nombres propios, listas para enviar."
                     )
                 },
                 {"role": "user", "content": prompt_texto}
